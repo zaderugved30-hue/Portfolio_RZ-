@@ -72,37 +72,37 @@ export function ContactSection({
     setIsSending(true);
 
     try {
+      const formData = new FormData();
+      formData.append('access_key', '83118a4c-5f9e-4a93-89ff-7759b2db951e');
+      formData.append('subject', `New Portfolio Message from ${formName}`);
+      formData.append('from_name', 'Rugved Zade Portfolio');
+      formData.append('name', formName);
+      formData.append('email', formEmail);
+      formData.append('message', formMessage);
+
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          access_key: 'PASTE_YOUR_WEB3FORMS_KEY_HERE',
-          subject: 'New Portfolio Message from ' + formName,
-          from_name: 'Rugved Zade Portfolio',
-          name: formName,
-          email: formEmail,
-          message: formMessage,
-        }),
+        body: formData,
       });
 
-      const data: { success?: boolean } = await response.json();
+      const data: { success?: boolean; message?: string } = await response.json();
 
-      if (response.ok && data.success === true) {
+      if (data.success) {
         setName('');
         setEmail('');
         setMessage('');
         setSubmitted(true);
       } else {
+        console.error('Web3Forms submission failed:', data);
         setError(
-          'Sorry, your message could not be sent right now. Please email rugvedzade@gmail.com directly.'
+          data?.message ||
+            'Sorry, your message could not be sent right now. Please email rugvedzade@gmail.com directly.'
         );
       }
-    } catch {
+    } catch (err) {
+      console.error('Web3Forms network error:', err);
       setError(
-        'Network error while sending your message. Please email rugvedzade@gmail.com directly.'
+        'Sorry, your message could not be sent right now. Please email rugvedzade@gmail.com directly.'
       );
     } finally {
       setIsSending(false);
@@ -177,6 +177,7 @@ export function ContactSection({
                     </label>
                     <input
                       id="contact-name"
+                      name="name"
                       type="text"
                       required
                       value={name}
@@ -195,6 +196,7 @@ export function ContactSection({
                     </label>
                     <input
                       id="contact-email"
+                      name="email"
                       type="email"
                       required
                       value={email}
@@ -213,6 +215,7 @@ export function ContactSection({
                     </label>
                     <textarea
                       id="contact-message"
+                      name="message"
                       rows={4}
                       required
                       value={message}
