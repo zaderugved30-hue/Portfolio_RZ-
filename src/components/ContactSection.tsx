@@ -33,6 +33,7 @@ export function ContactSection({
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const [copiedPhone, setCopiedPhone] = useState(false);
@@ -50,39 +51,62 @@ export function ContactSection({
     window.setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
-    const trimmedMessage = message.trim();
+    const formName = name.trim();
+    const formEmail = email.trim();
+    const formMessage = message.trim();
 
-    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+    if (!formName || !formEmail || !formMessage) {
       setError('Please fill out your name, email, and message before sending.');
       return;
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(trimmedEmail)) {
+    if (!emailPattern.test(formEmail)) {
       setError('Please enter a valid email address.');
       return;
     }
 
     setError(null);
+    setIsSending(true);
 
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`);
-    const body = encodeURIComponent(
-      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\nMessage:\n${trimmedMessage}`
-    );
-    const mailtoHref = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: 'PASTE_YOUR_WEB3FORMS_KEY_HERE',
+          subject: 'New Portfolio Message from ' + formName,
+          from_name: 'Rugved Zade Portfolio',
+          name: formName,
+          email: formEmail,
+          message: formMessage,
+        }),
+      });
 
-    // Trigger user's default mail client cleanly without window.open popups
-    const anchor = document.createElement('a');
-    anchor.href = mailtoHref;
-    document.body.appendChild(anchor);
-    anchor.click();
-    document.body.removeChild(anchor);
+      const data: { success?: boolean } = await response.json();
 
-    setSubmitted(true);
+      if (response.ok && data.success === true) {
+        setName('');
+        setEmail('');
+        setMessage('');
+        setSubmitted(true);
+      } else {
+        setError(
+          'Sorry, your message could not be sent right now. Please email rugvedzade@gmail.com directly.'
+        );
+      }
+    } catch {
+      setError(
+        'Network error while sending your message. Please email rugvedzade@gmail.com directly.'
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const handleReset = () => {
@@ -134,7 +158,7 @@ export function ContactSection({
                 <div className="rounded-xl bg-emerald-500/10 border border-emerald-400/35 p-6 flex flex-col items-center text-center gap-3">
                   <CheckCircle2 className="w-8 h-8 text-emerald-400" aria-hidden="true" />
                   <p className="text-[15px] font-medium text-emerald-200">
-                    Thanks! Your message draft is ready — or copy my email below.
+                    Message sent! I&apos;ll get back to you soon.
                   </p>
                   <button
                     type="button"
@@ -212,10 +236,11 @@ export function ContactSection({
 
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#05141A] font-semibold text-[15px] shadow-[0_0_28px_-6px_rgba(34,211,238,0.65)] hover:brightness-110 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                    disabled={isSending}
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#05141A] font-semibold text-[15px] shadow-[0_0_28px_-6px_rgba(34,211,238,0.65)] hover:brightness-110 transition cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
                   >
                     <Send className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>Send Message</span>
+                    <span>{isSending ? 'Sending...' : 'Send Message'}</span>
                   </button>
                 </form>
               )}
