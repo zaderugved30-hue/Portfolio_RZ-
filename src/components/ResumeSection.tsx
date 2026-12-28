@@ -2,6 +2,7 @@ import { CalendarCheck, Download, ExternalLink, FileText, Layers, Target } from 
 import { PROFILE } from '../data/portfolioData';
 import { handleGlassCardMouseMove } from '../utils/cardGlow';
 import { CornerWebFiligree } from './HeroSpiderWeb';
+import { SectionHeaderBar } from './SectionHeaderBar';
 
 function renderHighlightIcon(icon: 'layers' | 'target' | 'calendar') {
   const className = 'w-4 h-4 text-primary shrink-0';
@@ -27,6 +28,8 @@ export function ResumeSection() {
         className="ambient-spotlight-cyan absolute inset-x-0 top-0 h-80 pointer-events-none"
       />
 
+      <SectionHeaderBar label="05 / RESUME" className="relative mb-gutter-lg" />
+
       <div
         onMouseMove={handleGlassCardMouseMove}
         className="group glass-card relative overflow-hidden rounded-xl p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center"
@@ -35,9 +38,6 @@ export function ResumeSection() {
         {/* Left Side (7 cols): Structured ATS Resume Snapshot */}
         <div className="relative z-10 lg:col-span-7 flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-gutter-sm">
-            <span className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-primary-container/50 border border-primary/30 font-mono text-[11px] tracking-wider text-primary">
-              ATS-OPTIMIZED CURRICULUM VITAE
-            </span>
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
               Resume
             </h2>

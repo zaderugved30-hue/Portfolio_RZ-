@@ -44,12 +44,12 @@
   --spacing-section-mobile: 48px;
   --spacing-page-margin: 24px;
 
-  /* Font families */
-  --font-display: "Space Grotesk", sans-serif;
-  --font-headline: "Space Grotesk", sans-serif;
-  --font-title: "Inter", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --font-label: "Inter", sans-serif;
+  /* Font families — unified editorial design system */
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
   /* Type scale */
@@ -472,6 +472,10 @@
     color: #F8FAFC;
     scroll-behavior: smooth;
     scroll-padding-top: 76px;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
   }
 
   @media (prefers-reduced-motion: reduce) {

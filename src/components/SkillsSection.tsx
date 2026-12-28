@@ -1,6 +1,7 @@
 import { BarChart3, Cpu, Workflow } from 'lucide-react';
 import { SKILL_GROUPS, SkillGroup } from '../data/portfolioData';
 import { handleGlassCardMouseMove } from '../utils/cardGlow';
+import { SectionHeaderBar } from './SectionHeaderBar';
 
 function renderSkillIcon(icon: SkillGroup['icon']) {
   const className = 'w-5 h-5 text-primary shrink-0';
@@ -27,9 +28,7 @@ export function SkillsSection() {
       />
 
       <div className="relative flex flex-col gap-gutter-sm mb-gutter-xl">
-        <span className="inline-flex items-center self-start px-3 py-1 rounded-full bg-primary-container/50 border border-primary/30 font-mono text-[11px] tracking-wider text-primary">
-          TECHNICAL CAPABILITIES
-        </span>
+        <SectionHeaderBar label="02 / SKILLS" className="mb-3" />
         <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
           Core Tech Stack
         </h2>

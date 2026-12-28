@@ -2,6 +2,7 @@ import { GraduationCap } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { handleGlassCardMouseMove } from '../utils/cardGlow';
 import { CornerWebFiligree } from './HeroSpiderWeb';
+import { SectionHeaderBar } from './SectionHeaderBar';
 
 export function EducationSection() {
   return (
@@ -16,9 +17,7 @@ export function EducationSection() {
       />
 
       <div className="relative flex flex-col gap-gutter-sm mb-gutter-xl">
-        <span className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-primary-container/50 border border-primary/30 font-mono text-[11px] tracking-wider text-primary">
-          ACADEMIC BACKGROUND
-        </span>
+        <SectionHeaderBar label="04 / EDUCATION" className="mb-3" />
         <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
           Education
         </h2>

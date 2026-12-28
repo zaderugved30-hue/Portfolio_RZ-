@@ -321,9 +321,9 @@ export function Hero({ portraitUrl }: HeroProps) {
                 </div>
 
                 {/* Floating Glass Badge 1: Top-Left */}
-                <div className="float-badge-top absolute top-2 -left-2 sm:top-4 sm:-left-6 px-3.5 py-1.5 rounded-md bg-surface-container/85 backdrop-blur-md border border-primary/35 border-t-primary/60 flex items-center gap-2 shadow-[0_14px_28px_-12px_rgba(0,0,0,0.85)]">
+                <div className="float-badge-top absolute top-1 -left-1 sm:top-3 sm:-left-8 px-3 py-1.5 rounded-md bg-surface-container/85 backdrop-blur-md border border-primary/35 border-t-primary/60 flex items-center gap-2 shadow-[0_14px_28px_-12px_rgba(0,0,0,0.85)]">
                   <Terminal className="w-3.5 h-3.5 text-primary shrink-0" aria-hidden="true" />
-                  <span className="font-mono text-mono-sm text-on-surface whitespace-nowrap">
+                  <span className="font-mono text-[11px] sm:text-mono-sm text-on-surface whitespace-nowrap">
                     {PROFILE.portraitBadgeTop}
                   </span>
                 </div>

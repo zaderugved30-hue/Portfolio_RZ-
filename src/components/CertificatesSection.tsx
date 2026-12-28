@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Award, Clock, Download, ExternalLink, FileText, Plus, Trash2 } from 'lucide-react';
 import { CertificateItem } from '../data/portfolioData';
 import { handleGlassCardMouseMove } from '../utils/cardGlow';
+import { SectionHeaderBar } from './SectionHeaderBar';
 
 interface CertificatesSectionProps {
   certificates: CertificateItem[];
@@ -52,11 +53,10 @@ export function CertificatesSection({
         className="ambient-spotlight-emerald absolute -top-6 inset-x-0 h-72 pointer-events-none"
       />
 
+      <SectionHeaderBar label="06 / CERTIFICATES" className="relative mb-gutter-md" />
+
       <div className="relative flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-xl">
         <div className="flex flex-col gap-gutter-sm">
-          <span className="inline-flex items-center self-start px-3 py-1 rounded-full bg-secondary-container/50 border border-secondary/35 font-mono text-[11px] tracking-wider text-secondary">
-            CREDENTIALS &amp; LEARNING
-          </span>
           <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
             Certifications &amp; Credentials
           </h2>

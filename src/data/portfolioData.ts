@@ -74,7 +74,7 @@ export const PROFILE = {
   defaultPortraitUrl: './assets/aistudio/prortfolio_1e8cbe62.webp',
   defaultResumeUrl: './Rugved_Zade_Resume.pdf',
   defaultResumeFilename: 'Rugved_Zade_Resume.pdf',
-  portraitBadgeTop: 'SQL • Python • Power BI',
+  portraitBadgeTop: 'SQL • Python • Power BI • ML',
   portraitBadgeBottom: 'GitHub Verified',
   education: [
     {

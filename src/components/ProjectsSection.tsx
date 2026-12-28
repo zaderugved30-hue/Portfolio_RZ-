@@ -9,6 +9,7 @@ import {
 import { formatShortDate } from '../utils/githubSync';
 import { handleGlassCardMouseMove } from '../utils/cardGlow';
 import { CornerWebFiligree } from './HeroSpiderWeb';
+import { SectionHeaderBar } from './SectionHeaderBar';
 
 interface ProjectsSectionProps {
   activeFilter: ProjectFilter;
@@ -58,19 +59,18 @@ export function ProjectsSection({
       />
 
       <div className="relative flex flex-col gap-gutter-xl">
-        {/* Header + Segmented Tab Switcher with sliding pill indicator */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
-          <div className="flex flex-col gap-gutter-sm">
-            <span className="inline-flex items-center self-start px-3 py-1 rounded-full bg-primary-container/50 border border-primary/30 font-mono text-[11px] tracking-wider text-primary">
-              PORTFOLIO WORK
-            </span>
-            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
-              Featured Projects
-            </h2>
-            <p className="font-body text-body-md text-on-surface-variant max-w-xl">
-              End-to-end profitability suites, payment reconciliation pipelines, and streaming ML systems.
-            </p>
-          </div>
+        <div className="flex flex-col gap-gutter-md">
+          <SectionHeaderBar label="03 / PROJECTS" />
+          {/* Header + Segmented Tab Switcher with sliding pill indicator */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+            <div className="flex flex-col gap-gutter-sm">
+              <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+                Featured Projects
+              </h2>
+              <p className="font-body text-body-md text-on-surface-variant max-w-xl">
+                End-to-end profitability suites, payment reconciliation pipelines, and streaming ML systems.
+              </p>
+            </div>
 
           <div
             role="tablist"
@@ -115,6 +115,7 @@ export function ProjectsSection({
                 </button>
               );
             })}
+          </div>
           </div>
         </div>
 
