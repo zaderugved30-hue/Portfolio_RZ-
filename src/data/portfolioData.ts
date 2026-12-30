@@ -3,6 +3,7 @@ export type ProjectFilter = ProjectCategory | 'all';
 
 export interface ProjectItem {
   id: string;
+  slug: string;
   repoSlug: string | null;
   category: ProjectCategory;
   categoryLabel: string;
@@ -10,7 +11,9 @@ export interface ProjectItem {
   description: string;
   metric: string;
   stack: string[];
+  previewImage: string;
   repoUrl: string;
+  liveUrl?: string;
   problem: string;
   approach: string;
   impact: string[];
@@ -167,9 +170,34 @@ export const SKILL_GROUPS: SkillGroup[] = [
 ];
 
 const RAW_PROJECTS: ProjectItem[] = [
-  // DATA ANALYST (4)
+  // DATA ANALYST (5)
+  {
+    id: 'testdrift',
+    slug: 'testdrift',
+    repoSlug: 'TestDrift',
+    category: 'analyst',
+    categoryLabel: 'Data Analyst',
+    title: 'TestDrift',
+    description:
+      'End-to-end exploratory data analysis and interactive KPI dashboarding workflow combining SQL querying, Python analytics, and Power BI reporting to surface trends, anomalies, and decision-ready metrics.',
+    metric: 'SQL • Python • Power BI • Live Dashboard',
+    stack: ['SQL', 'Python', 'Power BI', 'EDA'],
+    previewImage: './projects/testdrift.png',
+    repoUrl: 'https://github.com/zaderugved30-hue/TestDrift',
+    liveUrl: 'https://zaderugved30-hue.github.io/TestDrift/',
+    problem:
+      'Analytical teams often spend excessive effort piecing together disjointed SQL extracts, Python checks, and static slide decks before spotting metric drift or anomalous trends.',
+    approach:
+      'Combined structured SQL querying, Python exploratory data analysis (EDA), and interactive Power BI KPI reporting into one cohesive workflow published with a live web dashboard.',
+    impact: [
+      'Unified SQL extraction, Python anomaly profiling, and Power BI visual storytelling into an end-to-end analytical pipeline.',
+      'Surfaced key metric drift patterns, outliers, and trend inflections inside an interactive, browser-accessible dashboard.',
+      'Delivered reproducible code and decision-ready KPI views published live via GitHub Pages.',
+    ],
+  },
   {
     id: 'swiftmargin',
+    slug: 'swiftmargin',
     repoSlug: 'SwiftMargin',
     category: 'analyst',
     categoryLabel: 'Data Analyst',
@@ -178,6 +206,7 @@ const RAW_PROJECTS: ProjectItem[] = [
       'End-to-end profitability and unit-economics analytics evaluating contribution margins and delivery costs across 12 dark stores.',
     metric: '428K+ Records • 100K Orders • 12 Dark Stores',
     stack: ['PostgreSQL', 'SQL', 'Power BI', 'DAX'],
+    previewImage: './projects/swiftmargin.png',
     repoUrl: 'https://github.com/zaderugved30-hue/SwiftMargin',
     problem:
       'Quick-commerce operations teams struggled to reconcile daily store-level P&Ls across delivery fees, packaging, inventory wastage, and fixed dark-store overhead.',
@@ -191,6 +220,7 @@ const RAW_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'marginpulse-360',
+    slug: 'marginpulse',
     repoSlug: 'MarginPulse-360',
     category: 'analyst',
     categoryLabel: 'Data Analyst',
@@ -199,6 +229,7 @@ const RAW_PROJECTS: ProjectItem[] = [
       'Executive retail margin and discount-leakage intelligence suite uncovering SKU-level profitability drivers.',
     metric: '50,000 Txns • 30 Live KPIs',
     stack: ['Excel', 'Power Query', 'VBA', 'Financial Analytics'],
+    previewImage: './projects/marginpulse.png',
     repoUrl: 'https://github.com/zaderugved30-hue/MarginPulse-360',
     problem:
       'Commercial teams lacked a unified SKU-level profitability view, making it difficult to pinpoint where heavy discounting, returns, and fulfillment costs were eroding net contribution margin.',
@@ -212,6 +243,7 @@ const RAW_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'borrowerlens',
+    slug: 'lending-risk',
     repoSlug: 'Consumer-Lending-Risk-Analysis',
     category: 'analyst',
     categoryLabel: 'Data Analyst',
@@ -220,6 +252,7 @@ const RAW_PROJECTS: ProjectItem[] = [
       'Large-scale credit default risk segmentation surfacing high-risk applicant cohorts and debt-to-income thresholds.',
     metric: '307,511 Loan Applications',
     stack: ['Python', 'Pandas', 'SciPy', 'EDA'],
+    previewImage: './projects/lending-risk.png',
     repoUrl: 'https://github.com/zaderugved30-hue/Consumer-Lending-Risk-Analysis',
     problem:
       'Underwriting teams needed statistically validated risk signals to distinguish high-probability defaulters without introducing duplicate loan counts when joining historical bureau tables.',
@@ -233,6 +266,7 @@ const RAW_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'indian-ecommerce',
+    slug: 'ecommerce',
     repoSlug: 'Indian-Ecommerce-Analysis',
     category: 'analyst',
     categoryLabel: 'Data Analyst',
@@ -241,6 +275,7 @@ const RAW_PROJECTS: ProjectItem[] = [
       'Multi-year cohort retention, payment method mix, and regional GMV velocity study for marketplace growth.',
     metric: '2022–2024 • 8 Analytical Modules',
     stack: ['Python', 'Pandas', 'Matplotlib', 'Seaborn'],
+    previewImage: './projects/ecommerce.png',
     repoUrl: 'https://github.com/zaderugved30-hue/Indian-Ecommerce-Analysis',
     problem:
       'Marketplace leadership needed a multi-year lens on seasonal demand volatility, regional growth disparities, and payment method return behavior across India.',
@@ -256,6 +291,7 @@ const RAW_PROJECTS: ProjectItem[] = [
   // DATA ENGINEER (3)
   {
     id: 'upi-recon-engine',
+    slug: 'upi-recon',
     repoSlug: 'upi-recon-engine',
     category: 'engineer',
     categoryLabel: 'Data Engineer',
@@ -264,6 +300,7 @@ const RAW_PROJECTS: ProjectItem[] = [
       'Automated 3-way settlement ledger matching engine flagging MDR fee leaks and orphan gateway transactions.',
     metric: '40,000 Txns • 93.36% Match Rate',
     stack: ['Python', '3-Way ETL', 'Excel', 'MDR Audit'],
+    previewImage: './projects/upi-recon.png',
     repoUrl: 'https://github.com/zaderugved30-hue/upi-recon-engine',
     problem:
       'Manual spreadsheet checks between internal order ledgers, payment gateway logs, and bank settlement statements left orphaned payouts and unflagged MDR fee discrepancies undetected.',
@@ -277,6 +314,7 @@ const RAW_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'citypulse',
+    slug: 'citypulse',
     repoSlug: 'CityPulse',
     category: 'engineer',
     categoryLabel: 'Data Engineer',
@@ -285,6 +323,7 @@ const RAW_PROJECTS: ProjectItem[] = [
       'Automated ETL pipeline ingesting live public civic telemetry APIs into normalized PostgreSQL warehouse schemas.',
     metric: 'Automated Public API Ingestion',
     stack: ['Python', 'PostgreSQL', 'REST APIs', 'ETL'],
+    previewImage: './projects/citypulse.png',
     repoUrl: 'https://github.com/zaderugved30-hue/CityPulse',
     problem:
       'Environmental monitoring data from public REST APIs arrives asynchronously with inconsistent schemas, requiring reliable automated ingestion for historical trend analytics.',
@@ -298,6 +337,7 @@ const RAW_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'freshalert',
+    slug: 'freshalert',
     repoSlug: 'FreshAlert',
     category: 'engineer',
     categoryLabel: 'Data Engineer',
@@ -306,6 +346,7 @@ const RAW_PROJECTS: ProjectItem[] = [
       'Perishable stock expiry & reorder threshold tracking system minimizing warehouse spoilage waste.',
     metric: 'Automated Relational Tracking',
     stack: ['Python', 'Flask', 'MySQL', 'Backend'],
+    previewImage: './projects/freshalert.png',
     repoUrl: 'https://github.com/zaderugved30-hue/FreshAlert',
     problem:
       'Retail and cold-chain teams frequently suffer preventable shrinkage when batch expiry windows and low-stock thresholds are tracked manually in disconnected sheets.',
@@ -321,6 +362,7 @@ const RAW_PROJECTS: ProjectItem[] = [
   // ML PROJECTS (2)
   {
     id: 'fraudshield-ps2',
+    slug: 'fraudshield',
     repoSlug: 'FraudShield-PS2',
     category: 'ml',
     categoryLabel: 'ML Projects',
@@ -329,6 +371,7 @@ const RAW_PROJECTS: ProjectItem[] = [
       'Low-latency streaming UPI fraud scoring engine detecting anomalous payment velocity in real time.',
     metric: 'Real-Time Streaming + XGBoost',
     stack: ['XGBoost', 'Kafka', 'Spark', 'Redis', 'FastAPI', 'Docker'],
+    previewImage: './projects/fraudshield.png',
     repoUrl: 'https://github.com/zaderugved30-hue/FraudShield-PS2',
     problem:
       'Batch post-settlement fraud reviews catch compromised UPI accounts too late; payment networks need sub-second behavioral velocity scoring before funds clear.',
@@ -342,6 +385,7 @@ const RAW_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'fake-news-detection',
+    slug: 'fake-news',
     repoSlug: 'fake-news-detection',
     category: 'ml',
     categoryLabel: 'ML Projects',
@@ -350,6 +394,7 @@ const RAW_PROJECTS: ProjectItem[] = [
       'Automated TF-IDF and supervised NLP classification service deployed via Flask API for article credibility scoring.',
     metric: 'Automated NLP Classification',
     stack: ['Python', 'Scikit-learn', 'NLP', 'Flask'],
+    previewImage: './projects/fake-news.png',
     repoUrl: 'https://github.com/zaderugved30-hue/fake-news-detection',
     problem:
       'High-volume user-submitted text feeds require fast, interpretable baseline credibility triage before human editorial review.',

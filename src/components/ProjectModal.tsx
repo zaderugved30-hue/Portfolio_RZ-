@@ -159,6 +159,17 @@ export function ProjectModal({ project, githubMeta, onClose }: ProjectModalProps
               >
                 Close
               </button>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded bg-cyan-400/15 border border-cyan-400/60 text-cyan-300 font-label text-label-md shadow-[0_0_18px_-5px_rgba(34,211,238,0.6)] hover:bg-cyan-400/25 transition-colors duration-state-change whitespace-nowrap"
+                >
+                  <span>Live Dashboard</span>
+                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </a>
+              )}
               <a
                 href={githubMeta?.htmlUrl || project.repoUrl}
                 target="_blank"
