@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import {
   ArrowDown,
@@ -25,6 +25,51 @@ interface HeroProps {
 export function Hero({ portraitUrl }: HeroProps) {
   const [imageError, setImageError] = useState(false);
   const [hoverPulseKey, setHoverPulseKey] = useState(0);
+  const [emailCopied, setEmailCopied] = useState(false);
+  const emailTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (emailTimerRef.current !== null) {
+        window.clearTimeout(emailTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleHeroEmailClick = () => {
+    const emailAddress = PROFILE.email;
+    const fallbackCopy = () => {
+      const textarea = document.createElement('textarea');
+      textarea.value = emailAddress;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch {
+        // Ignore restricted copy errors
+      }
+      document.body.removeChild(textarea);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(emailAddress).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+
+    if (emailTimerRef.current !== null) {
+      window.clearTimeout(emailTimerRef.current);
+    }
+    setEmailCopied(true);
+    emailTimerRef.current = window.setTimeout(() => {
+      setEmailCopied(false);
+      emailTimerRef.current = null;
+    }, 2500);
+
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   // Smooth cursor-driven 3D magnetic tilt (capped at 8 degrees)
   const rawX = useMotionValue(0);
@@ -179,13 +224,25 @@ export function Hero({ portraitUrl }: HeroProps) {
                 >
                   <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
-                <a
-                  href={`mailto:${PROFILE.email}`}
-                  aria-label="Email Rugved Zade"
-                  className="w-8 h-8 rounded bg-surface-container-high border border-on-surface-variant/20 text-on-surface-variant hover:text-primary hover:border-primary flex items-center justify-center transition-colors duration-state-change"
-                >
-                  <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={handleHeroEmailClick}
+                    title={`Email ${PROFILE.email}`}
+                    aria-label="Email Rugved Zade"
+                    className="w-8 h-8 rounded bg-surface-container-high border border-on-surface-variant/20 text-on-surface-variant hover:text-primary hover:border-primary flex items-center justify-center transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                  {emailCopied && (
+                    <span
+                      role="status"
+                      className="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-mono text-[10.5px] whitespace-nowrap shadow-[0_8px_20px_-8px_rgba(16,185,129,0.55)] pointer-events-none"
+                    >
+                      Email copied!
+                    </span>
+                  )}
+                </div>
               </div>
             </motion.div>
           </div>

@@ -296,7 +296,7 @@ export function SummarySection() {
                 </p>
 
                 <p>
-                  Ready to bring structured problem-solving, clean reporting workflows, and immediate analytical impact to a data-driven team.
+                  Ready to contribute structured problem-solving and clean reporting workflows to a data-driven team.
                 </p>
               </div>
 

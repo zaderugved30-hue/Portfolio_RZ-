@@ -11,7 +11,6 @@ import {
   Github,
   Layers,
   LineChart,
-  MessageSquare,
   Radio,
   Server,
   Sigma,
@@ -182,27 +181,27 @@ function SkillBadgeIcon({ skill }: { skill: SkillBadge }) {
 const SKILL_CARDS: SkillCategoryCard[] = [
   {
     id: 'analyst-bi',
-    title: 'Data Analyst & BI',
-    subtitle: 'Querying, EDA, statistical analysis & executive dashboards',
+    title: 'Core Data Analytics & BI (Primary Focus)',
+    subtitle: 'Querying, EDA, statistical analysis & interactive dashboards',
     headerIcon: BarChart3,
     headerAccent: 'text-cyan-400',
     skills: [
-      { name: 'Python', devicon: 'python', fallbackIcon: Terminal, fallbackColor: '#FACC15' },
       { name: 'SQL', custom: 'sql', fallbackIcon: Database, fallbackColor: '#22D3EE' },
-      { name: 'MySQL', devicon: 'mysql', fallbackIcon: Database, fallbackColor: '#38BDF8' },
       { name: 'PostgreSQL', devicon: 'postgresql', fallbackIcon: Database, fallbackColor: '#60A5FA' },
-      { name: 'Power BI', custom: 'powerbi', fallbackIcon: BarChart3, fallbackColor: '#FBBF24' },
-      { name: 'Excel', custom: 'excel', fallbackIcon: Layers, fallbackColor: '#10B981' },
+      { name: 'MySQL', devicon: 'mysql', fallbackIcon: Database, fallbackColor: '#38BDF8' },
+      { name: 'Python', devicon: 'python', fallbackIcon: Terminal, fallbackColor: '#FACC15' },
       { name: 'Pandas', devicon: 'pandas', fallbackIcon: Layers, fallbackColor: '#A78BFA' },
       { name: 'NumPy', devicon: 'numpy', fallbackIcon: Sigma, fallbackColor: '#38BDF8' },
       { name: 'Matplotlib', devicon: 'matplotlib', fallbackIcon: LineChart, fallbackColor: '#34D399' },
       { name: 'Seaborn', custom: 'seaborn', fallbackIcon: LineChart, fallbackColor: '#22D3EE' },
+      { name: 'Power BI', custom: 'powerbi', fallbackIcon: BarChart3, fallbackColor: '#FBBF24' },
+      { name: 'Excel', custom: 'excel', fallbackIcon: Layers, fallbackColor: '#10B981' },
       { name: 'Statistics', custom: 'statistics', fallbackIcon: Sigma, fallbackColor: '#22D3EE' },
     ],
   },
   {
     id: 'engineering-bigdata',
-    title: 'Data Engineering & Big Data',
+    title: 'Supporting Data Engineering',
     subtitle: 'Distributed compute, streaming pipelines & API serving',
     headerIcon: Workflow,
     headerAccent: 'text-emerald-400',
@@ -217,21 +216,21 @@ const SKILL_CARDS: SkillCategoryCard[] = [
   },
   {
     id: 'ml-ai',
-    title: 'Machine Learning & AI',
-    subtitle: 'Predictive modeling, tree ensembles & risk scoring',
+    title: 'Machine Learning & Statistical Modeling',
+    subtitle: 'Predictive modeling, tree ensembles & hypothesis validation',
     headerIcon: Cpu,
     headerAccent: 'text-cyan-400',
     skills: [
       { name: 'Scikit-learn', devicon: 'scikitlearn', fallbackIcon: Cpu, fallbackColor: '#FB923C' },
       { name: 'XGBoost', custom: 'xgboost', fallbackIcon: Cpu, fallbackColor: '#22D3EE' },
-      { name: 'EDA & Modeling', lucide: LineChart, lucideColor: '#22D3EE', fallbackIcon: LineChart, fallbackColor: '#22D3EE' },
-      { name: 'NLP & Risk Scoring', lucide: BrainCircuit, lucideColor: '#10B981', fallbackIcon: BrainCircuit, fallbackColor: '#10B981' },
+      { name: 'Hypothesis Testing', lucide: LineChart, lucideColor: '#22D3EE', fallbackIcon: LineChart, fallbackColor: '#22D3EE' },
+      { name: 'EDA & Risk Modeling', lucide: BrainCircuit, lucideColor: '#10B981', fallbackIcon: BrainCircuit, fallbackColor: '#10B981' },
     ],
   },
   {
     id: 'dev-tools',
     title: 'Developer & Workflow Tools',
-    subtitle: 'Version control, notebooks, Linux & collaboration',
+    subtitle: 'Version control, notebooks & Linux environments',
     headerIcon: Wrench,
     headerAccent: 'text-emerald-400',
     skills: [
@@ -239,8 +238,7 @@ const SKILL_CARDS: SkillCategoryCard[] = [
       { name: 'GitHub', devicon: 'github', invert: true, fallbackIcon: Github, fallbackColor: '#F8FAFC' },
       { name: 'Jupyter', devicon: 'jupyter', fallbackIcon: Code2, fallbackColor: '#F97316' },
       { name: 'VS Code', devicon: 'vscode', fallbackIcon: Code2, fallbackColor: '#38BDF8' },
-      { name: 'Linux / Ubuntu', devicon: 'linux', fallbackIcon: Terminal, fallbackColor: '#FDE047' },
-      { name: 'Slack', devicon: 'slack', fallbackIcon: MessageSquare, fallbackColor: '#A78BFA' },
+      { name: 'Linux', devicon: 'linux', fallbackIcon: Terminal, fallbackColor: '#FDE047' },
     ],
   },
 ];
@@ -260,10 +258,10 @@ export function SkillsSection() {
       <div className="relative flex flex-col gap-gutter-sm mb-10">
         <SectionHeaderBar label="02 / SKILLS" className="mb-3" />
         <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
-          Core Tech Stack
+          Technical Skills
         </h2>
         <p className="font-body text-body-md text-on-surface-variant max-w-2xl">
-          Deduplicated production toolkit spanning analytics, big data engineering, machine learning, and developer workflows.
+          Core Data Analyst toolkit with supporting engineering and machine learning skills.
         </p>
       </div>
 

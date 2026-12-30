@@ -325,6 +325,7 @@ export function ContactSection({
                   href={PROFILE.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="LinkedIn Profile"
                   className="inline-flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl bg-[#070B14]/70 border border-slate-700/70 hover:border-cyan-400/50 text-slate-200 hover:text-cyan-300 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 >
                   <Linkedin className="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true" />
@@ -339,7 +340,7 @@ export function ContactSection({
       <footer className="relative border-t border-slate-800/80 py-gutter-lg">
         <div className="max-w-[1200px] mx-auto px-gutter-md lg:px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-slate-400">
           <span className="font-body text-body-sm">
-            © 2026 {PROFILE.name}. Built for executive clarity.
+            © 2026 {PROFILE.name}.
           </span>
 
           <button

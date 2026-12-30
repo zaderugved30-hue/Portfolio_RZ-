@@ -110,17 +110,17 @@ export function ProjectModal({ project, githubMeta, onClose }: ProjectModalProps
               {/* Architecture / Approach */}
               <div className="flex flex-col gap-gutter-xs">
                 <h4 className="font-headline text-title-md text-on-surface">
-                  Architecture &amp; Approach
+                  Analytical Approach
                 </h4>
                 <p className="font-body text-body-md text-on-surface-variant">
                   {project.approach}
                 </p>
               </div>
 
-              {/* Quantified Impact */}
+              {/* Key Findings */}
               <div className="flex flex-col gap-gutter-xs">
                 <h4 className="font-headline text-title-md text-on-surface">
-                  Quantified Impact
+                  Key Findings
                 </h4>
                 <ul className="flex flex-col gap-2 text-body-sm text-on-surface-variant">
                   {project.impact.map((line) => (

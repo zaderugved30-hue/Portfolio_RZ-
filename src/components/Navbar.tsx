@@ -101,8 +101,8 @@ export function Navbar() {
             <span className="font-headline text-[13px] font-bold tracking-[0.08em] uppercase text-white whitespace-nowrap">
               {PROFILE.name}
             </span>
-            <span className="font-mono text-[9px] tracking-[0.18em] text-slate-400 uppercase mt-1 whitespace-nowrap">
-              DATA • ANALYTICS • BI
+            <span className="font-mono text-[9px] tracking-[0.14em] text-slate-400 uppercase mt-1 whitespace-nowrap">
+              DATA • ANALYTICS • BI • ML
             </span>
           </span>
         </a>

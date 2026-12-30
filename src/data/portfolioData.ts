@@ -69,7 +69,7 @@ export const PROFILE = {
   githubUsername: 'zaderugved30-hue',
   githubDisplay: 'github.com/zaderugved30-hue',
   githubUrl: 'https://github.com/zaderugved30-hue',
-  linkedinUrl: 'https://www.linkedin.com',
+  linkedinUrl: 'https://www.linkedin.com/in/rugved-zade',
   linkedinDisplay: 'linkedin.com/in/rugved-zade',
   headline: 'Rugved Zade',
   subheadline:
@@ -113,7 +113,7 @@ export const PROFILE = {
     },
     {
       label: 'Target Roles',
-      value: 'Data Analyst • BI Analyst • SQL / Reporting Analyst',
+      value: 'Data Analyst • BI Analyst • SQL / Reporting • Junior ML Analyst',
       icon: 'target' as const,
     },
     {
@@ -215,7 +215,7 @@ const RAW_PROJECTS: ProjectItem[] = [
     impact: [
       'Reconciled 1,080 daily store-level reports directly against raw PostgreSQL order tables for single-source-of-truth accuracy.',
       'Quantified delivery cost, fixed overhead, and inventory wastage absorbing 82.5% of total contribution, leaving 17.5% as operating profit.',
-      'Equipped leadership with SKU- and store-level unit economics to benchmark margins across all 12 dark stores.',
+      'Developed a dashboard to support decisions with SKU- and store-level unit economics to benchmark margins across all 12 dark stores.',
     ],
   },
   {
